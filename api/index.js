@@ -1,9 +1,5 @@
 import {createSign} from 'node:crypto'
-<<<<<<< HEAD
 const CODIGOS={'4827':'Fernanda','7193':'Luis','3058':'Ricardo','6412':'Leo'}
-=======
-const CODIGOS={'FER-4827':'Fernanda','LUIS-7193':'Luis','RICK-3058':'Ricardo','LEO-6412':'Leo'}
->>>>>>> parent of 1581c88 (Nuevo diseño)
 const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']
 const iso=d=>d.toISOString().slice(0,10)
 const hoy=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date())
@@ -126,11 +122,7 @@ function persona(db,n){
     lifts:Object.entries(s.lib).map(([k,l])=>({n:k.toLowerCase(),g:l.g,kg:u.kg[k]?.kg??l.kg,reps:u.kg[k]?.reps??(parseInt(l.r)||8)})).filter(l=>l.kg),
     habitos:s.habitos,activos,marcados:u.hab[hoy()]||{},foto:u.perfil.foto||'',
     peso:u.perfil.peso||s.peso||null,altura:u.perfil.altura||s.altura||null,edad:u.perfil.edad||null,
-<<<<<<< HEAD
     historia:[6,5,4,3,2,1,0].map(k=>{const f=mas(hoy(),-k);return Object.keys(u.log[f]||{}).length*10+Object.values(u.hab[f]||{}).filter(Boolean).length*20})}
-=======
-    historia:Object.keys(u.log).sort().slice(-12).map(f=>Object.values(u.log[f]).flat().reduce((a,x)=>a+(x.kg||0)*x.reps,0))}
->>>>>>> parent of 1581c88 (Nuevo diseño)
 }
 function rutina(db,n,dia){
   const u=db[n],i=DIAS.indexOf(dia),f=fechaDe(i)
@@ -148,8 +140,4 @@ export default async function handler(req,res){
     if(q.action!=='todo'){await accion(db,yo,q);db=await cargar()}
     res.json({ok:true,yo,gente:NOMBRES.map(n=>persona(db,n))})
   }catch(e){res.json({ok:false,error:e.message})}
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> parent of 1581c88 (Nuevo diseño)
