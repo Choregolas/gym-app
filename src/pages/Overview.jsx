@@ -3,7 +3,6 @@ import Heat from '../components/Heat'
 import Chart from '../components/Chart'
 import Icon from '../components/Icon'
 import Tier from '../components/Tier'
-import Body from '../components/Body'
 import Radar from '../components/Radar'
 import {Flame} from '../components/Avatar'
 import {GRUPOS,puntajes,rango,total} from '../lib/logic'
@@ -26,6 +25,6 @@ export default function Overview({me,act}){
       <Heat v={me.anio}/>
     </section></>}
   {tab==='Progreso'&&<section className="panel">{[['General',total(me)],...GRUPOS.map(g=>[g,s[g]])].map(([g,v])=>{const r=rango(v);return <div className="group" key={g}><span>{g}</span><Tier l={r.letra}/><div className="bar"><i style={{width:r.pct+'%'}}/></div><small>{r.sig?`${r.pct}% a ${r.sig}`:'Máximo'}</small></div>})}</section>}
-  {tab==='Estadísticas'&&<section className="panel"><div className="duo"><Body p={me}/><Body p={me} back/></div><Radar p={me} tri/><Radar p={me}/></section>}
+  {tab==='Estadísticas'&&<section className="panel"><Radar p={me} tri/><Radar p={me}/></section>}
   </>
 }

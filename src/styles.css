@@ -73,3 +73,7 @@ svg.ic{width:19px;fill:currentColor;display:block}
 @keyframes borde{to{background-position:0 0,-300% 0}}
 .row .bar i,.group .bar i{background:linear-gradient(90deg,#1565ff,#19d9ff,#6a2cff,#1565ff) 0/200% 100%;animation:brillo 3s linear infinite}
 .spark{width:90px;fill:none;stroke:#19d9ff;stroke-width:2}.spark.down{stroke:#ff4d6d}.spark path{filter:drop-shadow(0 0 3px currentColor);stroke-dasharray:1;animation:draw 1.4s ease both}
+@media(max-width:600px){
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cards .panel{padding:9px;margin:0;min-width:0}
+.cards header{flex-wrap:wrap;gap:4px}.cards header h3{flex-basis:60%;font-size:13px;overflow:hidden;text-overflow:ellipsis}.cards .av{width:30px;height:30px}.cards .tier{font-size:19px;margin-left:auto}.cards summary{font-size:12px}
+}
