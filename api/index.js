@@ -111,6 +111,14 @@ function musculos(u){
   }
   return m
 }
+function actividad(u){
+  const xp=f=>Object.keys(u.log[f]||{}).length*10+Object.values(u.hab[f]||{}).filter(Boolean).length*20
+  const dias=[...new Set([...Object.keys(u.log),...Object.keys(u.hab)])].filter(f=>f<=hoy()&&xp(f)).sort()
+  let mejor=0,run=0
+  dias.forEach((f,i)=>{run=i&&mas(dias[i-1],1)===f?run+1:1;mejor=Math.max(mejor,run)})
+  const mes=Array.from({length:28},(_,i)=>xp(mas(hoy(),i-27)))
+  return {mes,mejor,historia:mes.slice(-7),xpTotal:dias.reduce((a,f)=>a+xp(f),0),tareas:Object.keys(u.log[hoy()]||{}).length}
+}
 function persona(db,n){
   const s=db[n],u=s
   const activos=u.perfil.habitos||s.habitos.filter(h=>/CREATINA/i.test(h))
@@ -122,7 +130,7 @@ function persona(db,n){
     lifts:Object.entries(s.lib).map(([k,l])=>({n:k.toLowerCase(),g:l.g,kg:u.kg[k]?.kg??l.kg,reps:u.kg[k]?.reps??(parseInt(l.r)||8)})).filter(l=>l.kg),
     habitos:s.habitos,activos,marcados:u.hab[hoy()]||{},foto:u.perfil.foto||'',
     peso:u.perfil.peso||s.peso||null,altura:u.perfil.altura||s.altura||null,edad:u.perfil.edad||null,
-    historia:[6,5,4,3,2,1,0].map(k=>{const f=mas(hoy(),-k);return Object.keys(u.log[f]||{}).length*10+Object.values(u.hab[f]||{}).filter(Boolean).length*20})}
+    ...actividad(u)}
 }
 function rutina(db,n,dia){
   const u=db[n],i=DIAS.indexOf(dia),f=fechaDe(i)
