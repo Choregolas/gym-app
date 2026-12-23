@@ -27,12 +27,9 @@ label{display:block;margin:10px 0;text-transform:capitalize}
 svg{width:100%;display:block}.flame svg{display:inline}.grid{fill:none;stroke:#2a2a2a}.area{fill:#e6ff2a30;stroke:var(--a);stroke-width:2}text{fill:#ddd;font-size:11px;text-anchor:middle}
 .hp{display:flex;gap:30px}.hp .bar{height:10px}.hp .bar:first-child{transform:scaleX(-1)}
 .ring{fill:#f5f5f5;max-width:640px;margin:auto}.ring>g+g{fill:var(--a)}.limb{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.ring g{color:#f5f5f5}.ring>g+g,.ring>g+g g{color:var(--a)}.ring g g g{fill:currentColor}.ring .limb{fill:none}.rope{stroke:#333;stroke-width:3;fill:none}
 .ring .hit{fill:#ff5a3c;font-size:17px;font-weight:800;animation:up .9s forwards}
 .arm,.leg,.atk,.hurt,.ko,.idle{transform-box:view-box;transform-origin:0 0}
 .idle{animation:bob 1s infinite alternate}.hurt{animation:hurt .5s .3s}.ko{animation:ko .8s forwards}
-.jab .arm.front{animation:jab .5s}.cross .arm.back{animation:cross .6s}.hook .arm.front{animation:hook .7s}.upper .arm.front{animation:upper .7s}
-.kick .leg.front{animation:kick .7s;transform-origin:0 -100px}.low .leg.back{animation:low .7s;transform-origin:0 -100px}.knee .leg.front{animation:knee .6s;transform-origin:0 -100px}
 .spin{animation:spin .7s}.dash{animation:dash .7s}.slam{animation:slam .8s}.atk.jab,.atk.cross,.atk.hook,.atk.upper,.atk.kick,.atk.low,.atk.knee{animation:step .7s}
 @keyframes in{from{opacity:0;translate:0 8px}}@keyframes ignite{0%{scale:.3;rotate:-25deg}60%{scale:1.8}}@keyframes flick{to{scale:1.1 1.18}}
 @keyframes bob{to{translate:0 -5px}}@keyframes step{45%{translate:35px 0}}@keyframes jab{45%{translate:45px 0}}@keyframes cross{50%{translate:75px -6px}}
@@ -44,3 +41,20 @@ svg{width:100%;display:block}.flame svg{display:inline}.grid{fill:none;stroke:#2
 .login{max-width:320px;margin:20vh auto;text-align:center;padding:0 16px}.login input{text-align:center;letter-spacing:.2em}.err{color:#fb7185}
 .load{position:fixed;top:0;height:3px;width:40%;background:var(--a);animation:load 1s infinite;z-index:9}@keyframes load{from{left:-40%}to{left:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tier{font-size:22px;font-weight:800;min-width:42px;text-align:center;padding:1px 8px;border-radius:9px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#08080c;box-shadow:0 0 14px var(--c1)}
+.tSp{--c1:#ff4df0;--c2:#4df3ff}.tS{--c1:#ffe259;--c2:#ff9d00}.tA{--c1:#ff6a6a;--c2:#d6004c}.tB{--c1:#b98bff;--c2:#6a2cff}.tC{--c1:#4fd0ff;--c2:#1565ff}.tD{--c1:#6bffa0;--c2:#079a68}.tE{--c1:#b4bac6;--c2:#596070}
+.row{border-color:var(--c);background:linear-gradient(140deg,color-mix(in srgb,var(--c) 14%,#0a0a0a),#0a0a0a 60%);border-radius:4px 20px}
+.chart{flex-basis:100%;margin-top:8px}.chart .gl{stroke:#ffffff14}.curve{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 5px currentColor);stroke-dasharray:1;animation:draw 1.6s ease both}@keyframes draw{from{stroke-dashoffset:1}}
+.def{fill:none;stroke:#7a4530;stroke-width:1.3;opacity:.7}
+.sh,.el{transition:transform .2s}.arm .sh{transform:rotate(-35deg)}.arm .el{transform:rotate(-120deg)}.leg.front .sh{transform:rotate(-20deg)}.leg.front .el{transform:rotate(20deg)}.leg.back .sh{transform:rotate(22deg)}.leg.back .el{transform:rotate(8deg)}
+.jab .arm.front .sh,.dash .arm.front .sh,.hook .arm.front .sh,.spin .arm.front .sh,.cross .arm.back .sh{animation:ext .6s}
+.jab .arm.front .el,.dash .arm.front .el,.spin .arm.front .el,.cross .arm.back .el{animation:straight .6s}
+.upper .arm.front .sh{animation:upS .7s}.slam .arm .sh{animation:slS .8s}.kick .leg.front .sh{animation:hip .7s}.kick .leg.front .el,.low .leg.front .el{animation:straight .7s}.low .leg.front .sh{animation:lowS .7s}.knee .leg.front .sh{animation:hip .6s}.knee .leg.front .el{animation:kneeS .6s}
+@keyframes ext{45%{transform:rotate(-90deg)}}@keyframes straight{45%{transform:rotate(0)}}@keyframes upS{35%{transform:rotate(10deg)}65%{transform:rotate(-130deg)}}@keyframes slS{45%{transform:rotate(-170deg)}65%{transform:rotate(-70deg)}}@keyframes hip{45%{transform:rotate(-95deg)}}@keyframes lowS{45%{transform:rotate(-55deg)}}@keyframes kneeS{45%{transform:rotate(105deg)}}
+.show{margin:14px 0}.faces{display:flex;position:relative;gap:4px}.face{flex:1;display:grid;justify-items:center;gap:4px;padding:16px 6px;text-align:center;border-radius:16px;animation:slideL .5s both}.f0{background:linear-gradient(160deg,#1e6bff,#07163f)}.f1{background:linear-gradient(200deg,#ff3d57,#3f0710);animation-name:slideR}.face .av{width:72px;height:72px;font-size:28px}.face small{color:#ddd}
+.faces em{position:absolute;inset:0;margin:auto;height:fit-content;width:fit-content;font-size:46px;font-weight:800;color:#ffd83d;text-shadow:0 4px 0 #a34a00,0 0 20px #ff9d00;animation:pop .6s .3s both}
+.stat,.avg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 14px;border-radius:12px;animation:pop .45s both}
+.stat{background:linear-gradient(90deg,#000,color-mix(in srgb,var(--c) 45%,#000),#000);border:1px solid var(--c)}.stat b{font-size:24px;width:50px;opacity:.55}.stat b.top{opacity:1;color:var(--c);text-shadow:0 0 12px var(--c)}.stat .n0{order:-1}.stat .n1{text-align:right}.stat span{font-weight:800;text-transform:uppercase}
+.avg{background:#141414;text-align:center}.avg b{font-size:30px}
+.final{position:relative;overflow:hidden;display:grid;justify-items:center;padding:28px 0;margin-top:10px;border-radius:18px;animation:pop .7s 4s both}.final i{position:absolute;inset:-80%;background:repeating-conic-gradient(#ffd83d26 0 8deg,transparent 8deg 20deg);animation:turn 14s linear infinite}.final>*:not(i){position:relative}.final svg{width:54px;fill:#ffd83d}.final .tier{font-size:76px;padding:0 24px}
+@keyframes pop{from{opacity:0;scale:1.7}}@keyframes slideL{from{translate:-60px 0;opacity:0}}@keyframes slideR{from{translate:60px 0;opacity:0}}@keyframes turn{to{rotate:360deg}}
