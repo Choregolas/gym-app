@@ -117,7 +117,7 @@ function actividad(u){
   let mejor=0,run=0
   dias.forEach((f,i)=>{run=i&&mas(dias[i-1],1)===f?run+1:1;mejor=Math.max(mejor,run)})
   const mes=Array.from({length:28},(_,i)=>xp(mas(hoy(),i-27)))
-  return {mes,mejor,historia:mes.slice(-7),xpTotal:dias.reduce((a,f)=>a+xp(f),0),tareas:Object.keys(u.log[hoy()]||{}).length}
+  return {anio:Array.from({length:371},(_,i)=>xp(mas(hoy(),i-370))),mes,mejor,historia:mes.slice(-7),xpTotal:dias.reduce((a,f)=>a+xp(f),0),tareas:Object.keys(u.log[hoy()]||{}).length}
 }
 function persona(db,n){
   const s=db[n],u=s

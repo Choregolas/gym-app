@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import Heat from '../components/Heat'
 import Chart from '../components/Chart'
 import Icon from '../components/Icon'
 import Tier from '../components/Tier'
@@ -22,7 +23,7 @@ export default function Overview({me,act}){
     <h4>Actividad semanal</h4><section className="panel"><Chart v={mes.slice(-7)}/></section>
     <h4>Constancia</h4><section className="panel">
       <div className="kpi"><b>{Math.round(activos/28*100)}%</b><span>{activos} de 28 días activos</span></div>
-      <div className="heat">{mes.map((x,i)=>{const d=new Date(Date.now()-(27-i)*864e5);return <i key={i} title={`${d.toLocaleDateString('es-CL')}: ${x} XP`} className={(x?'on':'')+(i===27?' hoy':'')} style={{'--o':Math.min(1,.35+x/100)}}>{d.getDate()}</i>})}</div>
+      <Heat v={me.anio}/>
     </section></>}
   {tab==='Progreso'&&<section className="panel">{[['General',total(me)],...GRUPOS.map(g=>[g,s[g]])].map(([g,v])=>{const r=rango(v);return <div className="group" key={g}><span>{g}</span><Tier l={r.letra}/><div className="bar"><i style={{width:r.pct+'%'}}/></div><small>{r.sig?`${r.pct}% a ${r.sig}`:'Máximo'}</small></div>})}</section>}
   {tab==='Estadísticas'&&<section className="panel"><div className="duo"><Body p={me}/><Body p={me} back/></div><Radar p={me} tri/><Radar p={me}/></section>}

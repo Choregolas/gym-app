@@ -58,3 +58,18 @@ svg.ic{width:19px;fill:currentColor;display:block}
 .tier{display:inline-block;font-size:17px;font-weight:800;min-width:36px;text-align:center;padding:1px 7px;border-radius:8px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#07070c}
 .tSp{--c1:#ff4df0;--c2:#4df3ff}.tS{--c1:#ffe259;--c2:#ff9d00}.tA{--c1:#ff6a6a;--c2:#d6004c}.tB{--c1:#b98bff;--c2:#6a2cff}.tC{--c1:#4fd0ff;--c2:#1565ff}.tD{--c1:#6bffa0;--c2:#079a68}.tE{--c1:#c3c9d4;--c2:#6b7385}
 .tabs button{display:grid;justify-items:center;gap:3px;font-size:10px;background:none;border-color:transparent}.tabs .sel{background:none;color:#19d9ff;border-color:transparent}
+.chart{display:block;max-width:420px;margin:auto}.curve{stroke-width:2;filter:drop-shadow(0 0 3px currentColor)}
+.gh{display:flex;gap:6px;font-size:10px;color:#8b9ab5}.gh .dias{display:grid;grid-template-rows:14px repeat(7,11px);gap:3px;line-height:11px}.scroll{overflow-x:auto;padding-bottom:6px}
+.meses,.celdas{display:grid;grid-auto-flow:column;grid-auto-columns:11px;gap:3px}.meses{height:17px;white-space:nowrap}.celdas{grid-template-rows:repeat(7,11px)}
+.gh i,.ley i{width:11px;height:11px;border-radius:3px}.l0{background:#131c30}.l1{background:#0d3a73}.l2{background:#1262c4}.l3{background:#1e96ff}.l4{background:#4fe3ff}
+.ley{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:#8b9ab5;margin-top:6px}
+.tier{background:linear-gradient(100deg,var(--c1),var(--c2),var(--c1)) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-size:24px}
+.tE{--c1:#a7adba;--c2:#a7adba}
+.tC{animation:brillo 6s linear infinite}.tB{animation:brillo 4s linear infinite}.tA{animation:brillo 2.6s linear infinite;filter:drop-shadow(0 0 4px var(--c2))}
+.tS{background-image:linear-gradient(100deg,#ff9d00,#ffe259,#fff,#ffe259,#ff9d00);animation:brillo 2s linear infinite;filter:drop-shadow(0 0 6px #ffb300)}
+.tSp{background-image:linear-gradient(100deg,#ff4df0,#4df3ff,#fff36b,#7dff9b,#ff4df0);animation:brillo 1.4s linear infinite,aura 1.4s ease-in-out infinite alternate}
+@keyframes brillo{to{background-position:-200% 0}}@keyframes aura{from{filter:drop-shadow(0 0 3px #ff4df0)}to{filter:drop-shadow(0 0 11px #4df3ff)}}
+.row{border:1px solid transparent;background:linear-gradient(#090e1a,#090e1a) padding-box,linear-gradient(110deg,#0d47a1,#19d9ff,#6a2cff,#0d47a1) border-box;background-size:100%,300% 100%;animation:borde 6s linear infinite}
+@keyframes borde{to{background-position:0 0,-300% 0}}
+.row .bar i,.group .bar i{background:linear-gradient(90deg,#1565ff,#19d9ff,#6a2cff,#1565ff) 0/200% 100%;animation:brillo 3s linear infinite}
+.spark{width:90px;fill:none;stroke:#19d9ff;stroke-width:2}.spark.down{stroke:#ff4d6d}.spark path{filter:drop-shadow(0 0 3px currentColor);stroke-dasharray:1;animation:draw 1.4s ease both}
