@@ -77,3 +77,4 @@ svg.ic{width:19px;fill:currentColor;display:block}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cards .panel{padding:9px;margin:0;min-width:0}
 .cards header{flex-wrap:wrap;gap:4px}.cards header h3{flex-basis:60%;font-size:13px;overflow:hidden;text-overflow:ellipsis}.cards .av{width:30px;height:30px}.cards .tier{font-size:19px;margin-left:auto}.cards summary{font-size:12px}
 }
+.crono{display:flex;align-items:center;gap:8px;margin:8px 0}.crono b{flex:1;font-size:26px;font-variant-numeric:tabular-nums;color:#19d9ff}.crono button{padding:8px 12px}

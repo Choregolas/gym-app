@@ -1,3 +1,4 @@
+import Stopwatch from '../components/Stopwatch'
 import {useEffect,useState} from 'react'
 import {api} from '../lib/api'
 const D=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']
@@ -6,6 +7,7 @@ function Exercise({e,dia,state,act}){
   const set=(i,k,v)=>setSets(sets.map((s,j)=>j===i?{...s,[k]:v}:s))
   return <details className={'panel ex '+state}><summary><b>{e.nombre}</b><span>{e.series} x {e.reps} · {state}</span></summary>
     <p className="prev">{e.anterior?'Sesión pasada: '+e.anterior.sets.map(s=>`${s.kg??0} kg × ${s.reps}`).join(', '):'Sin registro previo'}</p>
+    <Stopwatch/>
     {sets.map((s,i)=><div className="set" key={i}>{['kg','reps'].map(k=><input key={k} inputMode="decimal" placeholder={String(e.anterior?.sets[i]?.[k]??k)} value={s[k]} onChange={v=>set(i,k,v.target.value)}/>)}</div>)}
     <button className="main" onClick={()=>act('guardar',{dia,ejercicio:e.nombre,sets})}>Guardar y completar</button>
     <button onClick={()=>act('estado',{dia,ejercicio:e.nombre,estado:'Cancelado'})}>Cancelar ejercicio</button>
