@@ -126,6 +126,16 @@ function actividad(u){
   const mes=Array.from({length:28},(_,i)=>xp(mas(hoy(),i-27)))
   return {anio:Array.from({length:371},(_,i)=>xp(mas(hoy(),i-370))),mes,mejor,historia:mes.slice(-7),xpTotal:dias.reduce((a,f)=>a+xp(f),0),tareas:Object.keys(u.log[hoy()]||{}).length}
 }
+// mejor marca de cada fila: la de la hoja o cualquiera del historial
+function marcas(u){
+  const rm=(kg,reps)=>kg*(1+Math.min(reps,12)/30),lib={}
+  for(const [k,l] of Object.entries(u.lib)) lib[k]={...l,reps:parseInt(l.r)||8}
+  for(const dia of Object.values(u.log)) for(const [e,sets] of Object.entries(dia)) for(const x of sets){
+    const l=lib[x.v||filaDe(e,PARES[e]?.[2])]
+    if(l&&x.kg&&rm(x.kg,x.reps)>rm(l.kg||0,l.reps)){l.kg=x.kg;l.reps=x.reps;l.r=String(x.reps)}
+  }
+  return lib
+}
 function persona(db,n){
   const s=db[n],u=s
   const activos=u.perfil.habitos||s.habitos.filter(h=>/CREATINA/i.test(h))
@@ -134,7 +144,7 @@ function persona(db,n){
   for(let f=listo(hoy())?hoy():mas(hoy(),-1);listo(f);f=mas(f,-1)) racha++
   return {nombre:n,sexo:s.sexo,musculos:musculos(s),racha,hoyListo:!!listo(hoy()),
     semana:s.dias.map((l,i)=>({enfoque:s.enfoque[i],ejercicios:l.map(e=>({nombre:e,estado:estadoDe(u,fechaDe(i),e)}))})),
-    lifts:Object.entries(s.lib).flatMap(([k,l])=>{const p=Object.values(PARES).find(p=>p[1]===k);return p?(s.lib[p[0]]?.kg?[]:[[k,{...l,kg:l.kg*2}]]):[[k,l]]}).map(([k,l])=>({n:k.toLowerCase(),g:l.g,kg:u.kg[k]?.kg??l.kg,reps:u.kg[k]?.reps??(parseInt(l.r)||8)})).filter(l=>l.kg),
+    lifts:Object.entries(marcas(s)).flatMap(([k,l])=>{const p=Object.values(PARES).find(p=>p[1]===k);return p?(marcas(s)[p[0]]?.kg?[]:[[k,{...l,kg:l.kg*2}]]):[[k,l]]}).map(([k,l])=>({n:k.toLowerCase(),g:l.g,kg:u.kg[k]?.kg??l.kg,reps:u.kg[k]?.reps??(parseInt(l.r)||8)})).filter(l=>l.kg),
     habitos:s.habitos,activos,marcados:u.hab[hoy()]||{},foto:u.perfil.foto||'',
     peso:u.perfil.peso||s.peso||null,altura:u.perfil.altura||s.altura||null,edad:u.perfil.edad||null,
     ...actividad(u)}
