@@ -6,6 +6,9 @@ const hoy=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).for
 const mas=(f,n)=>{const d=new Date(f+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return iso(d)}
 const dow=()=>(new Date(hoy()+'T12:00:00Z').getUTCDay()+6)%7
 const fechaDe=i=>mas(hoy(),i-dow())
+// ejercicio: [fila con barra, fila con mancuernas, tipo por defecto]
+const PARES={'Press banca':['Press banca','Banca mancuernas','Barra'],'Press militar':['Press militar barra','Press militar','Mancuernas'],'Inclinado mancuernas':['Press inclinado','Inclinado mancuernas','Mancuernas'],'Remo con barra':['Remo con barra','Remo con mancuerna','Barra'],'Remo con mancuerna':['Remo con barra','Remo con mancuerna','Mancuernas'],'Curl con barra':['Curl con barra','Curl con mancuerna','Barra'],'Peso muerto rumano':['Peso muerto rumano','Peso muerto rumano mancuerna','Barra']}
+const filaDe=(e,t)=>PARES[e]?PARES[e][t==='Barra'?0:1]:e
 const NOMBRES=['Fernanda','Luis','Ricardo','Leo']
 let tk={exp:0}
 async function token(){
@@ -38,7 +41,8 @@ function hoja(n,d){
   for(let r=S.r+1;r<L.r&&r<S.r+60;r++){const e=String(v(r,S.c-1));if(/^Ejercicio \d+$/.test(e))nombres.push(r);if(e==='Enfoque')h.enfoqueFila=r}
   h.enfoque=DIAS.map((_,i)=>v(h.enfoqueFila,S.c+i))
   h.dias=DIAS.map((_,i)=>nombres.map(r=>{const e=String(v(r,S.c+i)).trim();if(e){h.filas.push({r:r+2,c:S.c+i,i,e});const s=v(r+2,S.c+i);if(s&&s!=='No iniciado')(h.estado[fechaDe(i)]??={})[e]=s}return e}).filter(Boolean))
-  for(let r=L.r+1;r<d.length;r++){const e=v(r,L.c);if(e)h.lib[e]={fila:r,g:v(r,L.c+1),s:+v(r,L.c+2)||3,r:String(v(r,L.c+3)||10),kg:+v(r,L.c+4)||null}}
+  for(let r=L.r+1;r<d.length;r++){const e=v(r,L.c);if(e)h.lib[e]={fila:r,g:v(r,L.c+1),s:+v(r,L.c+2)||3,r:String(v(r,L.c+3)||10),kg:+v(r,L.c+4)||null,d:+v(r,L.c+5)||0}}
+  h.libre=L.r+1;while(v(h.libre,L.c))h.libre++
   for(let c=D.c+1;v(D.r,c)&&v(D.r,c)!=='PROGRESO DIARIO';c++){const k=String(v(D.r,c)).trim();h.habitos.push(k);h.cols[k]=c}
   for(let r=D.r+1;r<d.length;r++){const f=fecha(v(r,D.c));if(!f||f>hoy())continue;if(f===hoy())h.hoyFila=r;h.hab[f]=Object.fromEntries(h.habitos.map(k=>[k,v(r,h.cols[k])===true]))}
   for(let r=0;r<10;r++)(d[r]||[]).forEach((x,c)=>{if(x==='Peso'||x==='Altura'){const y=[v(r,c+1),v(r+1,c)].find(z=>typeof z==='number');if(y)h[x.toLowerCase()]=x==='Altura'&&y<3?y*100:y}})
@@ -53,7 +57,7 @@ async function cargar(){
   const val=j.valueRanges.map(x=>x.values||[])
   const db={},[reg,perf]=val.slice(4)
   NOMBRES.forEach((n,i)=>db[n]=hoja(n,val[i]))
-  reg.forEach((r,i)=>{const h=db[r[1]];if(!h)return;const f=fecha(r[0]);((h.log[f]??={})[r[3]]??=[]).push({kg:+r[5]||0,reps:+r[6],fila:i})})
+  reg.forEach((r,i)=>{const h=db[r[1]];if(!h)return;const f=fecha(r[0]);((h.log[f]??={})[r[3]]??=[]).push({kg:+r[5]||0,reps:+r[6],v:r[8]||'',fila:i})})
   const semana=fechaDe(0),cambios=[]
   NOMBRES.forEach(n=>{
     const h=db[n],p=perf.findIndex(r=>r[0]===n),row=perf[p]||[]
@@ -71,14 +75,17 @@ async function cargar(){
 async function accion(db,n,q){
   const h=db[n],i=DIAS.indexOf(q.dia),f=fechaDe(i),data=[]
   const estado=s=>{h.filas.filter(x=>x.i===i&&x.e===q.ejercicio).forEach(x=>data.push(celda(n,x.r,x.c,s)))}
-  const borrar=()=>(h.log[f]?.[q.ejercicio]||[]).forEach(x=>data.push({range:`Registro!A${x.fila+1}:H${x.fila+1}`,values:[Array(8).fill('')]}))
+  const borrar=()=>(h.log[f]?.[q.ejercicio]||[]).forEach(x=>data.push({range:`Registro!A${x.fila+1}:I${x.fila+1}`,values:[Array(9).fill('')]}))
   if(q.action==='guardar'){
     const sets=q.sets.filter(s=>+s.reps>0).map(s=>({kg:+String(s.kg).replace(',','.')||0,reps:+s.reps}))
     if(!sets.length) throw new Error('Escribe las reps de al menos una serie')
     borrar();estado('Completado')
-    const top=sets.reduce((a,b)=>b.kg>a.kg?b:a),l=h.lib[q.ejercicio]
+    const top=sets.reduce((a,b)=>b.kg>a.kg?b:a),par=PARES[q.ejercicio]
+    const tipo=par?(q.carga||par[2]):'',nombre=filaDe(q.ejercicio,tipo),l=h.lib[nombre],base=h.lib[q.ejercicio]||{}
     if(l){data.push(celda(n,l.fila,h.L.c+3,top.reps));if(top.kg)data.push(celda(n,l.fila,h.L.c+4,top.kg))}
-    await g('/values/Registro:append?valueInputOption=RAW',{values:sets.map((s,k)=>[f,n,q.dia,q.ejercicio,k+1,s.kg,s.reps,new Date().toISOString()])})
+    else [nombre,base.g||'',base.s||3,top.reps,top.kg||'',base.d||90].forEach((x,k)=>data.push(celda(n,h.libre,h.L.c+k,x)))
+    if(par) data.push(celda('Perfil',h.pFila,1,JSON.stringify({...h.perfil,foto:undefined,var:{...h.perfil.var,[q.ejercicio]:tipo}})))
+    await g('/values/Registro:append?valueInputOption=RAW',{values:sets.map((s,k)=>[f,n,q.dia,q.ejercicio,k+1,s.kg,s.reps,new Date().toISOString(),nombre])})
   }
   if(q.action==='estado'){borrar();estado(q.estado)}
   if(q.action==='habito'){
@@ -127,7 +134,7 @@ function persona(db,n){
   for(let f=listo(hoy())?hoy():mas(hoy(),-1);listo(f);f=mas(f,-1)) racha++
   return {nombre:n,sexo:s.sexo,musculos:musculos(s),racha,hoyListo:!!listo(hoy()),
     semana:s.dias.map((l,i)=>({enfoque:s.enfoque[i],ejercicios:l.map(e=>({nombre:e,estado:estadoDe(u,fechaDe(i),e)}))})),
-    lifts:Object.entries(s.lib).map(([k,l])=>({n:k.toLowerCase(),g:l.g,kg:u.kg[k]?.kg??l.kg,reps:u.kg[k]?.reps??(parseInt(l.r)||8)})).filter(l=>l.kg),
+    lifts:Object.entries(s.lib).flatMap(([k,l])=>{const p=Object.values(PARES).find(p=>p[1]===k);return p?(s.lib[p[0]]?.kg?[]:[[k,{...l,kg:l.kg*2}]]):[[k,l]]}).map(([k,l])=>({n:k.toLowerCase(),g:l.g,kg:u.kg[k]?.kg??l.kg,reps:u.kg[k]?.reps??(parseInt(l.r)||8)})).filter(l=>l.kg),
     habitos:s.habitos,activos,marcados:u.hab[hoy()]||{},foto:u.perfil.foto||'',
     peso:u.perfil.peso||s.peso||null,altura:u.perfil.altura||s.altura||null,edad:u.perfil.edad||null,
     ...actividad(u)}
@@ -135,8 +142,14 @@ function persona(db,n){
 function rutina(db,n,dia){
   const u=db[n],i=DIAS.indexOf(dia),f=fechaDe(i)
   return {ejercicios:u.dias[i].map(e=>{
-    const l=u.lib[e]||{},ant=Object.keys(u.log).filter(x=>x<f&&u.log[x][e]).sort().pop()
-    return {nombre:e,series:l.s||3,reps:l.r||'10',anterior:ant?{sets:u.log[ant][e]}:null,hoy:u.log[f]?.[e]||[]}
+    const par=PARES[e],base=u.lib[e]||{}
+    const datos=t=>{
+      const nombre=filaDe(e,t),mio=x=>(u.log[x]?.[e]||[]).filter(s=>!par||(s.v||filaDe(e,par[2]))===nombre)
+      const ant=Object.keys(u.log).filter(x=>x<f&&mio(x).length).sort().pop()
+      return {anterior:ant?mio(ant):null,hoy:mio(f),kg:u.lib[nombre]?.kg||null}
+    }
+    const tipo=par?(u.perfil.var?.[e]||par[2]):/mancuerna|martillo/i.test(e)?'Mancuernas':''
+    return {nombre:e,series:base.s||3,reps:base.r||'10',descanso:base.d||0,doble:!!par,tipo,vars:par?{Barra:datos('Barra'),Mancuernas:datos('Mancuernas')}:{[tipo]:datos(tipo)}}
   })}
 }
 export default async function handler(req,res){
