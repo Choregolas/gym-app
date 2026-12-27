@@ -15,7 +15,7 @@ export default function Ranking({gente,me}){
     <nav className="seg">{['Amigos','Grupos','Rangos'].map(t=><button key={t} className={t===tab?'sel':''} onClick={()=>setTab(t)}>{t}</button>)}</nav>
     <div className="rk-grid">
       <section className="panel rk-lista">{tab==='Rangos'?<>{[['S+',95],['S',80],['A',65],['B',50],['C',35],['D',20],['E',0]].map(([l,m])=><div className="rk-nivel" key={l}><Tier l={l}/><span>desde {m} puntos</span></div>)}</>:<>
-        <header><h3>{tab==='Grupos'?'Por grupo':'Ranking de amigos'}</h3>
+        <header><h3>{tab==='Grupos'?'Por grupo muscular':'Ranking de amigos'}</h3>
           {tab==='Grupos'?<select value={grupo} onChange={e=>setGrupo(e.target.value)}>{GRUPOS.map(g=><option key={g}>{g}</option>)}</select>
           :<select value={por} onChange={e=>setPor(e.target.value)}>{Object.keys(ORDEN).map(g=><option key={g}>{g}</option>)}</select>}</header>
         {lista.map((p,i)=>{const s=puntajes(p),r=rango(tab==='Grupos'?s[grupo]:total(p));return <details key={p.nombre} className={'rk-fila p'+(i+1)}>
