@@ -18,7 +18,7 @@ export default function Overview({me,act}){
       <Tile i="mejor" t="Mejor racha" v={me.mejor} c="#e8b10d"/>
     </div>
     <h4>Misiones de hoy</h4><section className="panel">{me.activos.map(h=><button key={h} className={'check'+(me.marcados[h]?' done':'')} onClick={()=>act('habito',{habito:h,valor:!me.marcados[h]})}>{h.toLowerCase()}<i/></button>)}
-      <details><summary>Elegir hábitos de mi racha</summary>{me.habitos.map(h=><label key={h}><input type="checkbox" checked={me.activos.includes(h)} onChange={()=>act('perfil',{datos:{habitos:me.activos.includes(h)?me.activos.filter(x=>x!==h):[...me.activos,h]}})}/> {h.toLowerCase()}</label>)}</details></section>
+      <details><summary>Elegir mis misiones diarias</summary>{me.habitos.map(h=><label key={h}><input type="checkbox" checked={me.activos.includes(h)} onChange={()=>act('perfil',{datos:{habitos:me.activos.includes(h)?me.activos.filter(x=>x!==h):[...me.activos,h]}})}/> {h.toLowerCase()}</label>)}</details></section>
     <h4>Actividad semanal</h4><section className="panel"><Chart v={mes.slice(-7)}/></section>
     <h4>Constancia</h4><section className="panel">
       <div className="kpi"><b>{Math.round(activos/28*100)}%</b><span>{activos} de 28 días activos</span></div>

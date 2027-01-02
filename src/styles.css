@@ -96,3 +96,6 @@ main{animation-fill-mode:none}
 .rk-nivel{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1c3050}
 .group:has(.tSp){--b1:#ff4df0;--b2:#4df3ff}.group:has(.tS){--b1:#ff9d00;--b2:#ffe259}.group:has(.tA){--b1:#d6004c;--b2:#ff6a6a}.group:has(.tB){--b1:#6a2cff;--b2:#b98bff}.group:has(.tC){--b1:#1565ff;--b2:#4fd0ff}.group:has(.tD){--b1:#079a68;--b2:#6bffa0}.group:has(.tE){--b1:#6b7385;--b2:#c3c9d4}
 .group .bar i{background:linear-gradient(90deg,var(--b1),var(--b2),var(--b1)) 0/200% 100%;animation:brillo 12s linear infinite}
+.flame .nucleo{fill:#ffffff40}
+.flame.on.e1{color:#ffc928;--g:#ffb300}.flame.on.e2{color:#ff6a2b;--g:#ff4d00}.flame.on.e3{color:#c94dff;--g:#e040fb}.flame.on.e4{color:#2f6bff;--g:#2962ff}.flame.on.e5{color:#22e0d0;--g:#00e5ff}
+.flame.on svg{filter:drop-shadow(0 0 7px var(--g))}.flame.on .nucleo{fill:#fff9}

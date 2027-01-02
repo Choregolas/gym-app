@@ -136,18 +136,31 @@ function marcas(u){
   }
   return lib
 }
+// Racha: solo rutina. Un día de entreno cuenta con al menos la mitad de sus ejercicios; el descanso suma sin cortar.
+function rachas(u){
+  const plan=f=>u.dias[(new Date(f+'T12:00:00Z').getUTCDay()+6)%7]
+  const cumple=f=>{const p=plan(f);if(!p.length)return false
+    const hechos=new Set([...Object.keys(u.log[f]||{}),...Object.entries(u.estado[f]||{}).filter(x=>x[1]==='Completado').map(x=>x[0])])
+    return hechos.size>=Math.ceil(p.length/2)}
+  const fechas=[...Object.keys(u.log),...Object.keys(u.estado)].filter(f=>f<=hoy()&&cumple(f)).sort()
+  let run=0,mejor=0
+  if(fechas.length) for(let f=fechas[0];f<=hoy();f=mas(f,1)){
+    if(cumple(f)||(!plan(f).length&&run)) run++
+    else if(plan(f).length&&f<hoy()) run=0
+    mejor=Math.max(mejor,run)
+  }
+  return {racha:run,mejor,hoyListo:cumple(hoy())}
+}
 function persona(db,n){
   const s=db[n],u=s
   const activos=u.perfil.habitos||s.habitos.filter(h=>/CREATINA/i.test(h))
-  const listo=f=>u.log[f]||Object.values(u.estado[f]||{}).includes('Completado')||activos.some(h=>u.hab[f]?.[h])
-  let racha=0
-  for(let f=listo(hoy())?hoy():mas(hoy(),-1);listo(f);f=mas(f,-1)) racha++
-  return {nombre:n,sexo:s.sexo,musculos:musculos(s),racha,hoyListo:!!listo(hoy()),
+  const {racha,mejor,hoyListo}=rachas(u)
+  return {nombre:n,sexo:s.sexo,musculos:musculos(s),racha,hoyListo,
     semana:s.dias.map((l,i)=>({enfoque:s.enfoque[i],ejercicios:l.map(e=>({nombre:e,estado:estadoDe(u,fechaDe(i),e)}))})),
     lifts:Object.entries(marcas(s)).flatMap(([k,l])=>{const p=Object.values(PARES).find(p=>p[1]===k);return p?(marcas(s)[p[0]]?.kg?[]:[[k,{...l,kg:l.kg*2}]]):[[k,l]]}).map(([k,l])=>({n:k.toLowerCase(),g:l.g,kg:u.kg[k]?.kg??l.kg,reps:u.kg[k]?.reps??(parseInt(l.r)||8)})).filter(l=>l.kg),
     habitos:s.habitos,activos,marcados:u.hab[hoy()]||{},foto:u.perfil.foto||'',
     peso:u.perfil.peso||s.peso||null,altura:u.perfil.altura||s.altura||null,edad:u.perfil.edad||null,
-    ...actividad(u)}
+    ...actividad(u),mejor}
 }
 function rutina(db,n,dia){
   const u=db[n],i=DIAS.indexOf(dia),f=fechaDe(i)
